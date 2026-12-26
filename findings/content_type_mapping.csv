@@ -1,0 +1,43 @@
+raw_content_type,grouped_content_type,n_posts
+attachments:link_text,link,68
+text_with_link,link,19
+attachments:link_text_with_link,link,5
+attachments:link_no_text,link,4
+"attachments:doc,link_text",link,1
+attachments:doc_text_with_link,link,1
+attachments:page_text_with_link,link,1
+"attachments:photo,video_text",mixed photo+video,1780
+"attachments:photo,video_no_text",mixed photo+video,112
+"attachments:link,photo,video_text",mixed photo+video,10
+"attachments:photo,video_text_with_link",mixed photo+video,4
+"attachments:link,photo,video_text_with_link",mixed photo+video,1
+empty,other,74
+attachments:poll_text,other,41
+attachments:doc_text,other,18
+attachments:audio_text,other,2
+"attachments:audio,doc_text",other,1
+attachments:photo_text,photo,7348
+attachments:photo_no_text,photo,5347
+"attachments:link,photo_text",photo,221
+attachments:photo_text_with_link,photo,218
+"attachments:audio,photo_text",photo,78
+"attachments:link,photo_text_with_link",photo,64
+"attachments:audio,link,photo_text",photo,9
+"attachments:audio,photo_no_text",photo,7
+"attachments:audio,photo_text_with_link",photo,5
+"attachments:doc,photo_text_with_link",photo,3
+"attachments:album,photo_text_with_link",photo,1
+"attachments:event,photo_text_with_link",photo,1
+text_only,text only,1377
+attachments:video_text,video,4030
+attachments:video_no_text,video,1358
+"attachments:link,video_text",video,1022
+"attachments:audio,video_text",video,172
+attachments:video_text_with_link,video,28
+"attachments:link,video_text_with_link",video,8
+"attachments:audio,link,video_text",video,6
+"attachments:link,video_no_text",video,3
+"attachments:audio,video_text_with_link",video,2
+"attachments:audio,video_no_text",video,1
+"attachments:doc,video_text",video,1
+"attachments:poll,video_text",video,1

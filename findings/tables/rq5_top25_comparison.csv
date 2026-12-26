@@ -1,0 +1,27 @@
+section,feature,level,n_total,n_top25,top25_value,bottom75_value,top25_iqr,bottom75_iqr,top25_rate_pct,share_in_top25_pct,share_in_bottom75_pct
+numeric_profile,likes,median (IQR),23453,5864,5418,1070,6513.25,1017,NA,NA,NA
+numeric_profile,comments,median (IQR),23453,5864,97,21,323,45,NA,NA,NA
+numeric_profile,reposts,median (IQR),23453,5864,1405.5,230,2372.75,434,NA,NA,NA
+numeric_profile,text_length,median (IQR),23453,5864,26,36,104,154,NA,NA,NA
+numeric_profile,hashtag_count,median (IQR),23453,5864,0,0,0,0,NA,NA,NA
+numeric_profile,eng_ratio_author,median (IQR),23453,5864,2.362,0.847,2.799,0.548,NA,NA,NA
+rate_profile,has_hashtag,% TRUE,23453,5864,0.94,2.14,NA,NA,12.73,0.94,2.14
+categorical_share,content_type,link,99,41,NA,NA,NA,NA,41.41,0.7,0.33
+categorical_share,content_type,mixed photo+video,1907,355,NA,NA,NA,NA,18.62,6.05,8.82
+categorical_share,content_type,other,136,41,NA,NA,NA,NA,30.15,0.7,0.54
+categorical_share,content_type,photo,13302,3236,NA,NA,NA,NA,24.33,55.18,57.23
+categorical_share,content_type,text only,1377,114,NA,NA,NA,NA,8.28,1.94,7.18
+categorical_share,content_type,video,6632,2077,NA,NA,NA,NA,31.32,35.42,25.9
+categorical_share,has_hashtag,FALSE,23021,5809,NA,NA,NA,NA,25.23,99.06,97.86
+categorical_share,has_hashtag,TRUE,432,55,NA,NA,NA,NA,12.73,0.94,2.14
+categorical_share,time_of_day,Afternoon,8336,2325,NA,NA,NA,NA,27.89,39.65,34.17
+categorical_share,time_of_day,Evening,4241,917,NA,NA,NA,NA,21.62,15.64,18.9
+categorical_share,time_of_day,Morning,8238,2033,NA,NA,NA,NA,24.68,34.67,35.28
+categorical_share,time_of_day,Night,2638,589,NA,NA,NA,NA,22.33,10.04,11.65
+categorical_share,weekday,Fri,3586,927,NA,NA,NA,NA,25.85,15.81,15.12
+categorical_share,weekday,Mon,3345,869,NA,NA,NA,NA,25.98,14.82,14.08
+categorical_share,weekday,Sat,3060,749,NA,NA,NA,NA,24.48,12.77,13.14
+categorical_share,weekday,Sun,3050,691,NA,NA,NA,NA,22.66,11.78,13.41
+categorical_share,weekday,Thu,3548,898,NA,NA,NA,NA,25.31,15.31,15.07
+categorical_share,weekday,Tue,3390,859,NA,NA,NA,NA,25.34,14.65,14.39
+categorical_share,weekday,Wed,3474,871,NA,NA,NA,NA,25.07,14.85,14.8

@@ -1,0 +1,10 @@
+# IMPORTANT: Kaggle dataset licence is "Unknown" / unspecified.
+# Do NOT upload raw or cleaned CSV data files to GitHub!
+data/*.csv
+data/*.zip
+
+# R / RStudio temporary files
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj.user/

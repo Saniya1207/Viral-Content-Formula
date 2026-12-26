@@ -1,0 +1,7 @@
+content_type,n,pct,median_eng,iqr_eng,q1_eng,q3_eng,median_likes,median_comments,median_reposts,top25_rate_pct,median_eng_ratio_author,iqr_eng_ratio_author,small_group
+link,99,0.42,3457,5364.5,1275.5,6640,2288,493,289,41.41,1.167,1.305,TRUE
+other,136,0.58,3214.5,3349.25,1894.5,5243.75,2716,198.5,228.5,30.15,0.775,0.514,FALSE
+video,6632,28.28,2217,4393.5,1204,5597.5,1525,39,436,31.32,1.059,1.412,FALSE
+photo,13302,56.72,2122,2873.75,1180,4053.75,1542,23,328,24.33,0.972,0.785,FALSE
+mixed photo+video,1907,8.13,1813,2126,1138.5,3264.5,1057,57,383,18.62,1.087,1.107,FALSE
+text only,1377,5.87,1305,1186,852,2038,1079,5,80,8.28,1.014,0.88,FALSE

@@ -1,0 +1,5 @@
+step,rows_before,rows_after,rows_removed,reason
+1. Load raw CSV (vk_social_posts_dataset.csv),23453,23453,0,Initial load with UTF-8 encoding; verified identical to vk_filtered_posts_metadata.csv via MD5.
+2. Check exact duplicate rows,23453,23453,0,No exact duplicate rows found; 0 rows removed.
+3. Check duplicate Post Links,23453,23453,0,"No duplicate Post Links found; all 23,453 posts are unique."
+4. Final cleaned & feature-engineered dataset,23453,23453,0,"Parsed timestamps, translated Time of Day, grouped 42 content types into 6 categories, added hashtag/engagement/top25 features. Kept 6,906 NA Text rows (valid media-only posts)."

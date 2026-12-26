@@ -1,0 +1,7 @@
+group1,group2,p_adj,significant_05
+Afternoon,Evening,5.43001792211867e-26,TRUE
+Afternoon,Night,2.0338911434351233e-12,TRUE
+Morning,Evening,1.2864134323191724e-9,TRUE
+Morning,Afternoon,3.4045162689011477e-8,TRUE
+Morning,Night,0.0012581936189257257,TRUE
+Evening,Night,0.07146904886270988,FALSE

@@ -1,0 +1,25 @@
+content_type,time_of_day,n,pct,median_eng,iqr_eng,top25_rate_pct,median_eng_ratio_author,iqr_eng_ratio_author,reliable_group
+video,Afternoon,2415,10.3,2466,6326,35.69,1.064,1.406,TRUE
+photo,Afternoon,4783,20.39,2345,3077.5,26.41,0.96,0.782,TRUE
+video,Morning,2110,9,2335,4742.25,32.37,1.098,1.479,TRUE
+video,Night,982,4.19,2048,3443.25,27.9,1.094,1.533,TRUE
+photo,Morning,4852,20.69,2043.5,2765.75,23.54,0.974,0.758,TRUE
+photo,Night,1081,4.61,2023,2756,23.22,0.946,0.813,TRUE
+mixed photo+video,Evening,300,1.28,2000,2426.75,20.67,1.122,1.222,TRUE
+photo,Evening,2586,11.03,1928.5,2712.5,22.43,0.998,0.847,TRUE
+mixed photo+video,Afternoon,602,2.57,1852,2246.5,19.1,1.072,1.086,TRUE
+video,Evening,1125,4.8,1812,2743,22.93,0.975,1.232,TRUE
+mixed photo+video,Morning,638,2.72,1779.5,2210.75,20.22,1.112,1.128,TRUE
+mixed photo+video,Night,367,1.56,1678,1682,13.35,1.069,1.058,TRUE
+text only,Night,201,0.86,1379,1377,7.46,1.195,1.17,TRUE
+text only,Afternoon,446,1.9,1336,1167.5,8.07,1,0.84,TRUE
+text only,Morning,527,2.25,1334,1232.5,9.49,1.027,0.9,TRUE
+text only,Evening,203,0.87,1125,889.5,6.4,0.893,0.658,TRUE
+other,Afternoon,40,0.17,5344,8916,57.5,0.596,1.19,FALSE
+link,Afternoon,50,0.21,4441,4954.75,52,1.377,1.346,FALSE
+other,Morning,71,0.3,3271,1158.5,21.13,0.798,0.321,FALSE
+link,Morning,40,0.17,2910.5,6232.25,35,1.024,1.587,FALSE
+other,Evening,22,0.09,1132.5,1321.25,13.64,0.691,0.498,FALSE
+link,Night,4,0.02,789.5,812.25,0,0.699,0.652,FALSE
+link,Evening,5,0.02,735,1740,20,0.572,0.216,FALSE
+other,Night,3,0.01,617,847.5,0,0.777,1.031,FALSE

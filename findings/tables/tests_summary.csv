@@ -1,0 +1,19 @@
+rq,test,variable,metric,statistic,df,p_value,effect_metric,effect_value,effect_magnitude
+RQ1,Kruskal-Wallis,content_type,engagement (raw),607.277,5,5.413999999999998e-129,epsilon_squared,0.0259,small
+RQ1,Kruskal-Wallis,content_type,eng_ratio_author,156.985,5,4.3450000000000003e-32,epsilon_squared,0.0067,negligible
+RQ2,Wilcoxon rank-sum,has_hashtag,engagement (raw),6276809.5,NA,8.355e-21,r (|Z|/sqrt(n)),0.0611,negligible
+RQ2,Wilcoxon rank-sum,has_hashtag,eng_ratio_author,5135673,NA,0.242,r (|Z|/sqrt(n)),0.0076,negligible
+RQ2,Spearman correlation,hashtag_count,engagement (raw),-0.0611,NA,7.548e-21,Spearman rho,-0.0611,negligible
+RQ2,Spearman correlation,hashtag_count,eng_ratio_author,-0.0076,NA,0.2423,Spearman rho,-0.0076,negligible
+RQ3,Kruskal-Wallis,time_of_day,engagement (raw),134.006,3,7.408e-29,epsilon_squared,0.0057,negligible
+RQ3,Kruskal-Wallis,time_of_day,eng_ratio_author,4.988,3,0.1727,epsilon_squared,2e-4,negligible
+RQ3,Kruskal-Wallis,weekday,engagement (raw),20.6667,6,0.002105,epsilon_squared,9e-4,negligible
+RQ3,Kruskal-Wallis,weekday,eng_ratio_author,10.0212,6,0.1238,epsilon_squared,4e-4,negligible
+RQ4,Kruskal-Wallis (n>=100),content_type x time_of_day,engagement (raw),757.9768,15,8.013999999999999e-152,epsilon_squared,0.0326,small
+RQ4,Kruskal-Wallis (n>=100),content_type x time_of_day,eng_ratio_author,163.136,15,5.805e-27,epsilon_squared,0.007,negligible
+RQ5,Chi-square independence,top25 vs content_type,top25 flag,407.2983,5,7.927999999999997e-86,Cramers V,0.1318,small
+RQ5,Chi-square independence,top25 vs has_hashtag,top25 flag,34.6816,1,3.883e-9,Cramers V,0.0385,negligible
+RQ5,Chi-square independence,top25 vs time_of_day,top25 flag,73.4627,3,7.737e-16,Cramers V,0.056,negligible
+RQ5,Chi-square independence,top25 vs weekday,top25 flag,12.8776,6,0.04502,Cramers V,0.0234,negligible
+RQ5,Wilcoxon rank-sum,top25 (text_length != NA),text_length,57339605.5,NA,9.994999999999999e-39,r (|Z|/sqrt(n)),0.085,negligible
+RQ5,Wilcoxon rank-sum,top25,eng_ratio_author,11748869.5,NA,0,r (|Z|/sqrt(n)),0.5791,large

@@ -1,0 +1,16 @@
+group1,group2,p_adj,significant_05
+photo,video,3.3306690738754696e-15,TRUE
+mixed photo+video,photo,1.9323930270481133e-14,TRUE
+mixed photo+video,other,8.222989677226538e-13,TRUE
+other,text only,1.799643767341763e-11,TRUE
+other,video,4.637437100996067e-10,TRUE
+other,photo,1.907847102522453e-8,TRUE
+link,other,1.4788243996953493e-7,TRUE
+photo,text only,4.730948300196713e-6,TRUE
+link,photo,0.008754794657575822,TRUE
+mixed photo+video,text only,0.06677358428772993,FALSE
+link,text only,0.13504315965728736,FALSE
+mixed photo+video,video,0.1437383321932176,FALSE
+link,video,0.1558841574291728,FALSE
+link,mixed photo+video,0.31257086172962695,FALSE
+text only,video,0.750499642994098,FALSE
