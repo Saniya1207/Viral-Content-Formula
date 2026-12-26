@@ -10,7 +10,7 @@
 
 ## 1. Kya Kiya (What Was Done)
 
-Maine `data/vk_posts_cleaned.csv` (`23,453` rows × `21` columns, **`90` unique authors**) par complete descriptive aur non-parametric statistical analysis run kiya, aur saare 16 summary/test CSV tables `findings/tables/` me save kiye.
+Maine `data/vk_posts_cleaned_english.csv` (`23,453` rows × `20` columns, 100% English, **`90` unique authors**) par complete descriptive aur non-parametric statistical analysis run kiya, aur saare 16 summary/test CSV tables `findings/tables/` me save kiye.
 
 Sabse important baat: **follower count missing hai**, aur har author ke posts `2` se `500` ke beech hain (`author_median_eng` min `736`, median `1,654`, max `55,489.5`). Isliye maine har RQ ko **do tariko se** check kiya:
 1. **Raw engagement** (`likes + comments + reposts`)
@@ -30,13 +30,13 @@ Sabse important baat: **follower count missing hai**, aur har author ke posts `2
 - **Raw median engagement:** `link` (`3,457`, *n=99, small group!*) > `other` (`3,214.5`, *n=136*) > `video` (`2,217`, *n=6,632*) > `photo` (`2,122`, *n=13,302*) > `mixed photo+video` (`1,813`, *n=1,907*) > `text only` (`1,305`, *n=1,377*).
 - **Kruskal-Wallis (raw):** `H = 607.28`, `df = 5`, `p = 5.41e-129`, **ε² = `0.0259` (small)**, `η²(H) = 0.0257`.
 - **Kruskal-Wallis (author-normalized):** `H = 156.99`, `df = 5`, `p = 4.35e-32`, **ε² = `0.0067` (negligible)**, `η²(H) = 0.0065`.
-- **Author-normalization ke baad kya badla?** Raw me `other` (`3,214.5`) high dikhta tha, par apne hi author ke baseline par `other` **sabse kam** (`0.775`) nikla! Major reliable groups me **`mixed photo+video` (`1.090`)** aur **`video` (`1.060`)** ne `photo` (`0.972`) aur `text only` (`1.010`) ko beat kiya. `link` (`1.170`) small group hai (`n = 99 < 100`), isliye use final winner nahi maanna chahiye.
+- **Author-normalization ke baad kya badla?** Raw me `other` (`3,214.5`) high dikhta tha, par apne hi author ke baseline par `other` **sabse kam** (`0.775`) nikla! Major reliable groups me **`mixed photo+video` (`1.087`)** aur **`video` (`1.059`)** ne `photo` (`0.972`) aur `text only` (`1.014`) ko beat kiya. `link` (`1.167`) small group hai (`n = 99 < 100`), isliye use final winner nahi maanna chahiye.
 
 #### RQ2: Hashtags vs Engagement
 - **Has Hashtag (`TRUE` n=432 [1.84%] vs `FALSE` n=23,021 [98.16%]):**
   - **Raw:** Bina hashtag median `2,052` vs hashtag ke saath `1,338.5` (`Z = -9.36`, `p = 8.355e-21`, **`r = 0.0611`, negligible**).
   - **Author-normalized:** `1.000` vs `0.964` (`Z = -1.17`, **`p = 0.242` — NOT significant!**, **`r = 0.0076`, negligible**).
-- **Author-normalization ke baad kya badla?** **Raw difference poori tarah gayab ho gaya!** Iska matlab hashtag wale posts zyada tar chhote accounts ke the — hashtag use karne se engagement kam ya zyada hone ka strong evidence nahi hai.
+- **Author-normalization ke baad kya badla?** **Raw difference poori tarah gayab ho gaya!** Author-level baseline control karne ke baad hashtag use karne se engagement kam ya zyada hone ka evidence nahi milta (`p = 0.242`, `r = 0.0076`).
 - **Exact Count & Bucket (`0`, `1`, `2+`):**
   - `0` hashtags: `n = 23,021` (median `2,052`, author ratio `1.000`)
   - `1` hashtag: `n = 407` (median `1,366`, author ratio `0.965`)
@@ -50,7 +50,7 @@ Sabse important baat: **follower count missing hai**, aur har author ke posts `2
 - **Weekday:**
   - **Raw:** `Fri` (`2,156.5`) > `Mon` (`2,111`) > `Thu` (`2,051`) > `Sat` (`2,034`) > `Wed` (`2,016.5`) > `Tue` (`2,013`) > `Sun` (`1,903.5`). KW: `H = 20.67`, `p = 0.0021`, **ε² = `0.0009` (negligible)**.
   - **Author-normalized:** `Fri` (`1.048`) > `Thu` (`1.005`) > `Mon` (`1.000`) > `Sun` (`0.999`) > `Sat` (`0.992`) > `Wed` (`0.991`) > `Tue` (`0.985`). KW: `H = 10.02`, **`p = 0.1238` — NOT significant!**, **ε² = `0.0004` (negligible)**.
-- **Author-normalization ke baad kya badla?** **Time of Day aur Weekday dono ke effects gayab ho gaye (`p > 0.05`)!** Ye dikhata hai ki alag-alag bade/chhote accounts alag times par post karte hain. Plus, **original timezone unverified** hai (UTC sirf parsing ke liye use hua).
+- **Author-normalization ke baad kya badla?** **Time of Day aur Weekday dono ke effects gayab ho gaye (`p > 0.05`)!** Author-level baseline control karne ke baad posting time ka meaningful difference nahi bachta. Plus, **original timezone unverified** hai (UTC sirf parsing ke liye use hua).
 - **Hourly summary saved:** `findings/tables/rq3_hourly_summary.csv` (hours `0–23`).
 
 #### RQ4: Content Type × Time of Day Combinations
@@ -65,13 +65,9 @@ Sabse important baat: **follower count missing hai**, aur har author ke posts `2
   - **Author-normalized:** `H = 163.14`, `df = 15`, `p = 5.80e-27`, **ε² = `0.0070` (negligible)**.
 
 #### RQ5: Top 25% (`n = 5,864`, eng ≥ 4,146) vs Bottom 75% (`n = 17,589`)
-- **Numeric Profile (Median, Top 25% vs Bottom 75%):**
-  - `likes`: `5,418` vs `1,070`
-  - `comments`: `97` vs `21`
-  - `reposts`: `1,405.5` vs `230` (**6.1× zyada!**)
-  - `text_length`: `26` vs `36` chars (Wilcoxon `r = 0.0850`, negligible)
+- **Non-Circular Profile (Top 25% vs Bottom 75%):** *(Note: `likes`, `comments`, `reposts`, aur `eng_ratio_author` seedha `engagement` / `top25` define karte hain, isliye unhe circular reasoning se bachne ke liye findings mein include nahi kiya gaya.)*
+  - `text_length`: `26` vs `36` chars (Wilcoxon `r = 0.085`, negligible)
   - `has_hashtag`: `0.94%` vs `2.14%`
-  - `eng_ratio_author`: `2.362` vs `0.847` (Wilcoxon **`r = 0.5791`, large**)
 - **Chi-square Tests (`top25` flag):**
   - vs **`content_type`**: `X² = 407.30`, `df = 5`, `p = 7.93e-86`, **Cramér's V = `0.1318` (small)** — `video` strongly over-represented (`35.42%` of top25 vs `25.90%` of bottom75; `31.32%` hit top25), `text only` strongly under-represented (`8.28%` hit top25).
   - vs `time_of_day`: `X² = 73.46`, `df = 3`, `p = 7.74e-16`, Cramér's V = `0.0560` (negligible).
@@ -93,13 +89,13 @@ Sabse important baat: **follower count missing hai**, aur har author ke posts `2
 
 | Section | Kaam | Outputs Saved (`findings/tables/`) |
 |---|---|---|
-| **Section 1** | Cleaned CSV load, explicit factor levels verify (`time_of_day`, `weekday`), per-author summary & `eng_ratio_author` compute, overall distributions print. | `author_summary.csv` |
+| **Section 1** | English cleaned CSV (`data/vk_posts_cleaned_english.csv`) load, explicit factor levels verify (`time_of_day`, `weekday`), per-author summary & `eng_ratio_author` compute, overall distributions print. | `author_summary.csv` |
 | **Section 2** | Reusable effect-size helper functions: `kw_effect_size()`, `wilcox_r()` (exact tie-corrected Z), `cramers_v()`, `pairwise_wilcox_tidy()` (BH). | — |
 | **Section 3** | RQ1: Content Type summary, KW (`raw` + `author`), BH pairwise Wilcoxon. | `rq1_content_type_summary.csv`, `rq1_pairwise_raw.csv`, `rq1_pairwise_author.csv` |
 | **Section 4** | RQ2: `has_hashtag` summary & Wilcoxon (`r`), exact + bucketed (`0`, `1`, `2+`) hashtag counts, Spearman correlation. | `rq2_has_hashtag_summary.csv`, `rq2_hashtag_count_summary.csv` |
 | **Section 5** | RQ3: Time of Day, Weekday, aur Hour (`0–23`) summaries, KW + BH pairwise Wilcoxon (`raw` + `author`). | `rq3_time_of_day_summary.csv`, `rq3_tod_pairwise_raw.csv`, `rq3_tod_pairwise_author.csv`, `rq3_weekday_summary.csv`, `rq3_weekday_pairwise_raw.csv`, `rq3_weekday_pairwise_author.csv`, `rq3_hourly_summary.csv` |
 | **Section 6** | RQ4: Content Type × Time of Day combos, `n >= 100` reliable flag, KW across 16 reliable combos. | `rq4_combo_summary.csv` |
-| **Section 7** | RQ5: Chi-square + Cramér's `V` (min expected count check), Top 25% vs Bottom 75% numeric & categorical share profile, Wilcoxon for `text_length` & `eng_ratio_author`. | `rq5_top25_comparison.csv` |
+| **Section 7** | RQ5: Chi-square + Cramér's `V` (min expected count check), Top 25% vs Bottom 75% categorical share profile & `text_length` Wilcoxon (non-circular predictors). | `rq5_top25_comparison.csv` |
 | **Section 8** | Saare 18 hypothesis tests ka consolidated table save + print. | `tests_summary.csv` |
 
 ---

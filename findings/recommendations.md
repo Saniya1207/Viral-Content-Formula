@@ -57,7 +57,7 @@ All numbers below are pulled directly from verified Stage 3 tables in `findings/
 - **Presence — Wilcoxon (author-normalized):** `W = 5,135,673`, **`p = 0.242` (NOT significant)**, **`r = 0.0076` (negligible)**.
 - **Count — Spearman (raw):** `rho = -0.0611`, `p = 7.548e-21` (negligible).
 - **Count — Spearman (author-normalized):** `rho = -0.0076`, **`p = 0.2423` (NOT significant)**, negligible.
-- **Interpretation:** In raw terms, hashtagged posts look weaker (`1,338.5` vs `2,052`). **That gap vanishes after author normalization (`0.964x` vs `1.000x`, `p = 0.242`).** Smaller accounts simply used hashtags slightly more often. Because only `1.84%` (`n = 432`) of posts include any hashtag—and only `25` posts have `2+`—this dataset provides **no credible evidence of a hashtag penalty or boost**.
+- **Interpretation:** In raw terms, hashtagged posts look weaker (`1,338.5` vs `2,052`). **That gap vanishes after author normalization (`0.964x` vs `1.000x`, `p = 0.242`).** Because only `1.84%` (`n = 432`) of posts include any hashtag—and only `25` posts have `2+`—this dataset provides **no credible evidence of a hashtag penalty or boost**.
 
 ---
 
@@ -100,20 +100,18 @@ Only the **`16` reliable combinations (`n ≥ 100`)** were tested and compared. 
 
 Comparing **Top 25%** (`n = 5,864`, `engagement ≥ 4,146`) vs **Bottom 75%** (`n = 17,589`):
 
-| Feature | Top 25% Median (IQR) | Bottom 75% Median (IQR) | Test / Effect Size |
+*(Note: `likes`, `comments`, `reposts`, and `eng_ratio_author` are excluded as findings here because they mathematically define `engagement` and `top25` — treating them as findings about `top25` posts would be circular.)*
+
+| Non-Circular Feature | Top 25% | Bottom 75% | Test / Effect Size |
 |---|---:|---:|---|
-| `likes` | `5,418` (`6,513.25`) | `1,070` (`1,017`) | Component of outcome |
-| `comments` | `97` (`323`) | `21` (`45`) | Component of outcome |
-| `reposts` | `1,405.5` (`2,372.75`) | `230` (`434`) | **~6.1× higher** |
-| `text_length` (chars) | `26` (`104`) | `36` (`154`) | Wilcoxon `r = 0.085` (**negligible**) |
-| `has_hashtag` | `0.94%` (`n = 55`) | `2.14%` (`n = 377`) | `χ² = 34.68`, `V = 0.0385` (**negligible**) |
-| `eng_ratio_author` | **`2.362`** (`2.799`) | `0.847` (`0.548`) | Wilcoxon **`r = 0.5791` (large)** |
+| `text_length` (chars, median / IQR) | `26` (`104`) | `36` (`154`) | Wilcoxon `r = 0.085` (**negligible**) |
+| `has_hashtag` (`% TRUE`) | `0.94%` (`n = 55`) | `2.14%` (`n = 377`) | `χ² = 34.68`, `V = 0.0385` (**negligible**) |
 
 - **Categorical associations with Top 25% tier (Chi-square):**
   - `content_type`: `χ² = 407.2983`, `df = 5`, `p = 7.928e-86`, **`Cramér's V = 0.1318` (small)** — among reliable groups (`n ≥ 100`), `video` is clearly over-represented (`35.42%` of Top 25% vs `25.9%` of Bottom 75%; `31.32%` reach Top 25%), `photo` dominates by sheer volume (`55.18%` of Top 25%; `24.33%` hit rate), and `text only` is under-represented (`8.28%` hit rate; `1.94%` of Top 25% vs `7.18%` of Bottom 75%). (`link`, `n = 99`, `41.41%` — small group, not generalized.)
   - `time_of_day`: `χ² = 73.4627`, `df = 3`, `p = 7.737e-16`, `V = 0.056` (**negligible**).
   - `weekday`: `χ² = 12.8776`, `df = 6`, `p = 0.04502`, `V = 0.0234` (**negligible**).
-- **Takeaway:** Top 25% posts are distinguished primarily by **stronger breakout relative to their own author's baseline (`2.362x` vs `0.847x`)** and **higher shareability (`reposts` ~6.1× higher)**, with a modest lean toward **`video` and visual media** over `text only`.
+- **Takeaway:** Among non-circular metadata features, **`content_type`** shows the only meaningful (though **small**) association with reaching the Top 25% tier — led by **`video`** (`31.32%` hit rate) and visual media over **`text only`** (`8.28%` hit rate). Posting time, weekday, hashtag presence, and caption length are all negligible.
 
 ---
 
@@ -126,7 +124,7 @@ Comparing **Top 25%** (`n = 5,864`, `engagement ≥ 4,146`) vs **Bottom 75%** (`
    - *Action:* Use `video` or `photo` as default formats for high-effort campaigns, and reserve `text only` for quick updates where production cost matters.
 
 2. **Measure team performance with author-normalized metrics, not raw likes alone.**  
-   - *Evidence (associational):* Raw medians heavily reflect account size (`author_median_eng` spans `736` to `55,489.5`), causing `other` to jump from `#2` raw (`3,214.5`) to dead last (`0.775x`) and creating illusory hashtag/time penalties. Top 25% posts strongly outperform their own baseline (`2.362x` vs `0.847x`, `r = 0.5791`).  
+   - *Evidence (associational):* Raw medians heavily reflect account size (`author_median_eng` spans `736` to `55,489.5`), causing `other` to jump from `#2` raw (`3,214.5`) to dead last (`0.775x`) and removing apparent hashtag/time differences.  
    - *Action:* Benchmark each page or creator against its **own rolling median** (e.g., 30-day median engagement or `engagement / followers` when follower data is available) instead of comparing raw totals across unequal accounts.
 
 3. **Do NOT waste time chasing "magic posting hours" or weekdays based on this dataset.**  
@@ -137,9 +135,9 @@ Comparing **Top 25%** (`n = 5,864`, `engagement ≥ 4,146`) vs **Bottom 75%** (`
    - *Evidence (associational):* Although raw medians appear lower with hashtags (`1,338.5` vs `2,052`), **the difference vanishes after author normalization (`0.964x` vs `1.000x`, `p = 0.242`)**. Furthermore, `98.16%` of posts use zero hashtags (`n = 432` with hashtags; only `25` have `2+`).  
    - *Action:* Use 1–2 relevant hashtags when helpful for topic categorization or campaigns, but do not blame hashtags for low engagement or assume adding more hashtags boosts reach.
 
-5. **Design posts for shareability (reposts) and concise captions — then validate with controlled experiments.**  
-   - *Evidence (associational):* Top 25% posts show **`6.1×` higher median reposts** (`1,405.5` vs `230`) and slightly shorter captions (`26` vs `36` chars; negligible `r = 0.085`).  
-   - *Action:* Focus creative effort on **why a viewer would repost** (utility, humour, emotion, clarity) rather than caption length alone. Track `repost rate` as a secondary KPI alongside `eng_ratio_author`.
+5. **Test concise captions and content substance with controlled experiments rather than relying on metadata rules alone.**  
+   - *Evidence (associational):* Top 25% posts have slightly shorter captions (`26` vs `36` chars), but the effect size is negligible (`r = 0.085`). Metadata features studied here (`content_type`, `hashtag`, `time_of_day`, `weekday`) explain only a small fraction of engagement differences.  
+   - *Action:* Run small within-account A/B tests on post topics, hooks, and visual quality rather than expecting caption length, hashtags, or posting time alone to drive reach.
 
 ---
 

@@ -64,8 +64,8 @@ Across **23,453 popular VK posts** (all with ≥ 501 likes) from **90 authors**,
 
 | Stage | Member | Role | Main Output |
 | :--- | :--- | :--- | :--- |
-| 1 | Hanzala | Research & Business Analyst | `R/01_research_notes.md` |
-| 2 | Aniket | Data Collection & Quality | `R/02_cleaning.R`, `data/vk_posts_cleaned.csv` |
-| 3 | Saniya | Data Analyst | `R/03_analysis.R`, `findings/tables/*.csv` |
-| 4 | Sainath | Data Visualisation | `R/04_visualisations.R`, `visualisations/*.png` |
-| 5 | Shreya | Insights Consultant | `findings/recommendations.md` |
+| 1 | Hanzala Dhukka (721) | Research & Business Analyst | `R/01_research_notes.md` |
+| 2 | Aniket Dubey (722) | Data Collection & Quality | `R/02_cleaning.R`, `data/vk_posts_cleaned.csv` |
+| 3 | Saniya Farooqui (723) | Data Analyst | `R/03_analysis.R`, `findings/tables/*.csv` |
+| 4 | Sainath Gadakh (724) | Data Visualisation | `R/04_visualisations.R`, `visualisations/*.png` |
+| 5 | Shreya Gade (725) | Insights Consultant | `findings/recommendations.md` |

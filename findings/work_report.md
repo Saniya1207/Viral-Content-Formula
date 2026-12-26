@@ -93,7 +93,7 @@ All 6 graphs are saved at **300 dpi, 16:9 (`12 × 6.75 in`)** with white backgro
 
 1. **RQ1 — Content Type:**
    - Raw medians: `link` (`3,457`, *n=99, small!*) > `other` (`3,214.5`, *n=136*) > `video` (`2,217`, *n=6,632*) > `photo` (`2,122`, *n=13,302*) > `mixed photo+video` (`1,813`, *n=1,907*) > `text only` (`1,305`, *n=1,377*). KW raw: `H = 607.28, df = 5, p = 5.41e-129, ε² = 0.0259 (small)`.
-   - Author-normalized medians: `link` (`1.170x`, *small!*) > `mixed photo+video` (`1.090x`) > `video` (`1.060x`) > `text only` (`1.010x`) > `photo` (`0.972x`) > `other` (`0.775x`). KW author: `H = 156.99, df = 5, p = 4.35e-32, ε² = 0.0067 (negligible)`.
+   - Author-normalized medians: `link` (`1.167x`, *small!*) > `mixed photo+video` (`1.087x`) > `video` (`1.059x`) > `text only` (`1.014x`) > `photo` (`0.972x`) > `other` (`0.775x`). KW author: `H = 156.99, df = 5, p = 4.35e-32, ε² = 0.0067 (negligible)`.
 2. **RQ2 — Hashtags (`1.84%` used):**
    - Raw: No hashtag `2,052` vs Hashtag `1,338.5` (`Z = -9.36, p = 8.355e-21, r = 0.0611`, negligible).
    - Author-normalized: `1.000x` vs `0.964x` (`Z = -1.17, p = 0.242`, **not significant**, `r = 0.0076`, negligible).
@@ -105,7 +105,7 @@ All 6 graphs are saved at **300 dpi, 16:9 (`12 × 6.75 in`)** with white backgro
    - Top 3 reliable combos (raw): `video × Afternoon` (`n=2,415`, median `2,466`, top25 `35.69%`, author `1.064x`), `photo × Afternoon` (`n=4,783`, median `2,345`, top25 `26.41%`, author `0.960x`), `video × Morning` (`n=2,110`, median `2,335`, top25 `32.37%`, author `1.098x`).
    - KW across 16 reliable combos: raw `ε² = 0.0326 (small)` → author `ε² = 0.0070 (negligible)`. All 8 small combos (`n < 100`) excluded from winner claims.
 5. **RQ5 — Top 25% (`n = 5,864`, eng ≥ `4,146`) vs Bottom 75% (`n = 17,589`):**
-   - Medians: `likes` `5,418` vs `1,070`, `comments` `97` vs `21`, **`reposts` `1,405.5` vs `230` (6.1× higher!)**, `text_length` `26` vs `36` (`r = 0.085`, negligible), `has_hashtag` `0.94%` vs `2.14%`, `eng_ratio_author` `2.362x` vs `0.847x` (`r = 0.5791`, large).
+   - Non-circular features: `text_length` `26` vs `36` chars (`r = 0.085`, negligible), `has_hashtag` `0.94%` vs `2.14%`. *(Note: `likes`, `comments`, `reposts`, and `eng_ratio_author` are excluded as findings because they define `engagement` and `top25` — circular.)*
    - Chi-square (`top25`): `content_type` `χ² = 407.30, df = 5, p = 7.93e-86, Cramér's V = 0.1318 (small)` (`video` = `35.42%` of Top 25% posts); `time_of_day` `V = 0.0560`, `has_hashtag` `V = 0.0385`, `weekday` `V = 0.0234` (all negligible).
 
 ---
@@ -113,10 +113,10 @@ All 6 graphs are saved at **300 dpi, 16:9 (`12 × 6.75 in`)** with white backgro
 ## 7. Evidence-Based Recommendations (Associational, Not Causal)
 
 Full consulting details are in [findings/recommendations.md](recommendations.md):
-1. **Prioritise `video` and `mixed photo+video` over `text only`**, since `video` (`2,217` raw, `1.060x` author ratio, `31.3%` Top 25% rate) and `mixed photo+video` (`1.090x` author ratio) perform modestly better — test with A/B experiments before fully shifting budgets.
+1. **Prioritise `video` and `mixed photo+video` over `text only`**, since `video` (`2,217` raw, `1.059x` author ratio, `31.3%` Top 25% rate) and `mixed photo+video` (`1.087x` author ratio) perform modestly better — test with A/B experiments before fully shifting budgets.
 2. **Do not rely on hashtags as a primary growth lever:** only `1.84%` of posts use them and after author-normalization there is zero significant difference (`p = 0.242`). Treat hashtags as optional discovery metadata.
 3. **Avoid rigid "golden hour" schedules based on this dataset:** posting-time differences vanish after author-normalization (`p > 0.12`) and the timezone is unverified. Test timing on *your own* audience insights instead.
-4. **Design posts to earn reposts (shares), not just likes:** Top 25% posts have **6.1× higher median reposts** (`1,405.5` vs `230`). Create save-worthy, relatable, or informative visual posts.
+4. **Test content substance and concise captions via controlled A/B tests:** `text_length` shows only a negligible difference (`26` vs `36` chars, `r = 0.085`), and metadata alone explains very little of within-author performance.
 5. **Benchmark every post against *your own account's median* (`eng_ratio_author`)**, not raw totals from massive pages.
 
 ---

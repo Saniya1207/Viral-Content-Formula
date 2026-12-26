@@ -8,7 +8,7 @@
 
 ## 1. Kya Kiya (What Was Done)
 
-Maine Saniya ke verified Stage 3 analysis tables (`findings/tables/*.csv`) aur cleaned dataset (`data/vk_posts_cleaned.csv`, `n = 23,453` posts) ko use karke **6 clean, presentation-ready PNG charts** banaye hain `visualisations/` folder mein.
+Maine Saniya ke verified Stage 3 analysis tables (`findings/tables/*.csv`) aur English cleaned dataset (`data/vk_posts_cleaned_english.csv`, `n = 23,453` posts, `0` Cyrillic) ko use karke **6 clean, presentation-ready PNG charts** banaye hain `visualisations/` folder mein.
 
 - Saare numbers **dynamically R code se calculate** kiye gaye hain (koi hardcoded fake numbers nahi).
 - Sirf **`tidyverse` + `scales`** packages use kiye gaye hain — koi extra package (`patchwork`, `ggrepel`) install karne ki zaroorat nahi hai, fresh RStudio mein script directly run hoti hai.
