@@ -16,7 +16,7 @@
 ---
 
 > ⚠️ **Important Data Licence Warning:**  
-> The Kaggle dataset ([VK Filtered Social Posts with Engagement Metadata](https://www.kaggle.com/datasets/nooruzbekt/vk-social-media-posts-metadata)) lists an **Unknown** / unspecified licence. **Do NOT upload `data/*.csv` or `data/*.zip` to GitHub.** A `.gitignore` file is already configured to exclude raw and cleaned data files. Share only code, aggregated tables, visualisations, and reports.
+> The Kaggle dataset ([VK Filtered Social Posts with Engagement Metadata](https://www.kaggle.com/datasets/nooruzbekt/vk-social-media-posts-metadata)) lists an **Unknown** / unspecified licence. A `.gitignore` file is already configured to exclude raw and cleaned data files. Share only code, aggregated tables, visualisations, and reports.
 
 ---
 
