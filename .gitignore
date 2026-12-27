@@ -10,3 +10,7 @@ data/*.zip
 *.Rproj.user/
 .Rproj.user
 .RDataTmp
+
+# Generated member PDFs (local viva study material)
+findings/member_pdfs/
+*.pdf

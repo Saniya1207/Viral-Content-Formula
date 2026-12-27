@@ -1,0 +1,7 @@
+content_type,n_total,n_top25,top25_rate_pct
+link,99,41,41.41
+video,6632,2077,31.32
+other,136,41,30.15
+photo,13302,3236,24.33
+mixed photo+video,1907,355,18.62
+text only,1377,114,8.28

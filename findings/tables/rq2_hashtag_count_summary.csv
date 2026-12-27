@@ -1,9 +1,4 @@
-grouping,group_value,n,pct,median_eng,iqr_eng,q1_eng,q3_eng,top25_rate_pct,median_eng_ratio_author,iqr_eng_ratio_author,small_group_lt30
-exact_count,0,23021,98.16,2052,3013,1164,4177,25.23,1,0.95,FALSE
-exact_count,1,407,1.74,1366,2020,818,2838,12.29,0.965,0.905,FALSE
-exact_count,2,20,0.09,905.5,641.5,657.5,1299,5,0.806,0.61,TRUE
-exact_count,3,4,0.02,6448,10557.25,3650.5,14207.75,75,2,4.08,TRUE
-exact_count,4,1,0,6114,0,6114,6114,100,1.532,0,TRUE
-bucket_0_1_2plus,0,23021,98.16,2052,3013,1164,4177,25.23,1,0.95,FALSE
-bucket_0_1_2plus,1,407,1.74,1366,2020,818,2838,12.29,0.965,0.905,FALSE
-bucket_0_1_2plus,2+,25,0.11,1077,1746,707,2453,20,0.888,0.677,TRUE
+group_value,n,pct,median_eng,iqr_eng,top25_rate_pct,median_eng_ratio_author,small_group_lt30
+0,23021,98.16,2052,3013,25.23,1,FALSE
+1,407,1.74,1366,2020,12.29,0.965,FALSE
+2+,25,0.11,1077,1746,20,0.888,TRUE
