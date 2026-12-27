@@ -9,3 +9,4 @@ data/*.zip
 .Ruserdata
 *.Rproj.user/
 .Rproj.user
+.RDataTmp
