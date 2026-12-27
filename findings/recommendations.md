@@ -21,7 +21,7 @@ For the assumed content team (*PulseMedia Digital* **(Assumed)**), the honest ta
 
 ## 2. Key Findings by Research Question (RQ1–RQ5)
 
-All numbers below are pulled directly from verified Stage 3 tables in `findings/tables/*.csv` and illustrated in Stage 4 graphs in `visualisations/*.png` (see [member_sainath.md](member_sainath.md)).
+All numbers below are pulled directly from verified Stage 3 tables in `findings/tables/*.csv` and illustrated in Stage 4 graphs in `visualisations/*.png` (see [724_sainath_gadakh.md](724_sainath_gadakh.md)).
 
 > **Small-Group Guardrail:** Categories with `n < 100` (such as `link`, `n = 99`) or `n < 30` (such as `2+` hashtags, `n = 25`) are **flagged and never presented as winners**, because a few viral outliers can distort small-sample medians.
 

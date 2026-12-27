@@ -243,11 +243,11 @@ Viral-Content-Formula/
     ├── tables/                      # 16 verified CSV result tables
     ├── recommendations.md           # Stage 5: Findings, 5 recs, 8 limitations, refs
     ├── work_report.md               # Complete project report + 15 viva Q&As
-    ├── member_hanzala.md            # Hinglish guide + 5 viva Q&As
-    ├── member_aniket.md             # Hinglish guide + 5 viva Q&As
-    ├── member_saniya.md             # Hinglish guide + 5 viva Q&As
-    ├── member_sainath.md            # Hinglish guide + 5 viva Q&As
-    └── member_shreya.md             # Hinglish guide + 5 viva Q&As
+    ├── 721_hanzala_dhukka.md        # English member guide + 5 viva Q&As
+    ├── 722_aniket_dubey.md          # English member guide + 5 viva Q&As
+    ├── 723_saniya_farooqui.md       # English member guide + 5 viva Q&As
+    ├── 724_sainath_gadakh.md        # English member guide + 5 viva Q&As
+    └── 725_shreya_gade.md           # English member guide + 5 viva Q&As
 ```
 
 ---
@@ -275,11 +275,11 @@ Viral-Content-Formula/
 
 | Stage | Member | Role | Main Output |
 | :---: | :--- | :--- | :--- |
-| **1** | **Hanzala Dhukka (721)** | Research & Business Analyst | [R/01_research_notes.md](R/01_research_notes.md) · [Member Guide](findings/member_hanzala.md) |
-| **2** | **Aniket Dubey (722)** | Data Collection & Quality | [R/02_cleaning.R](R/02_cleaning.R) · [R/05_english_export.R](R/05_english_export.R) · [Member Guide](findings/member_aniket.md) |
-| **3** | **Saniya Farooqui (723)** | Data Analyst | [R/03_analysis.R](R/03_analysis.R) · `findings/tables/*.csv` · [Member Guide](findings/member_saniya.md) |
-| **4** | **Sainath Gadakh (724)** | Data Visualisation | [R/04_visualisations.R](R/04_visualisations.R) · `visualisations/*.png` · [Member Guide](findings/member_sainath.md) |
-| **5** | **Shreya Gade (725)** | Insights Consultant | [findings/recommendations.md](findings/recommendations.md) · [Member Guide](findings/member_shreya.md) |
+| **1** | **Hanzala Dhukka (721)** | Research & Business Analyst | [R/01_research_notes.md](R/01_research_notes.md) · [Member Guide](findings/721_hanzala_dhukka.md) |
+| **2** | **Aniket Dubey (722)** | Data Collection & Quality | [R/02_cleaning.R](R/02_cleaning.R) · [R/05_english_export.R](R/05_english_export.R) · [Member Guide](findings/722_aniket_dubey.md) |
+| **3** | **Saniya Farooqui (723)** | Data Analyst | [R/03_analysis.R](R/03_analysis.R) · `findings/tables/*.csv` · [Member Guide](findings/723_saniya_farooqui.md) |
+| **4** | **Sainath Gadakh (724)** | Data Visualisation | [R/04_visualisations.R](R/04_visualisations.R) · `visualisations/*.png` · [Member Guide](findings/724_sainath_gadakh.md) |
+| **5** | **Shreya Gade (725)** | Insights Consultant | [findings/recommendations.md](findings/recommendations.md) · [Member Guide](findings/725_shreya_gade.md) |
 
 ---
 
