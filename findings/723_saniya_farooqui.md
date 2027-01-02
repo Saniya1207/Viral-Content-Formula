@@ -74,7 +74,7 @@ Because **follower counts are missing** and author size varies widely (`2` to `5
 
 1. **Author-Normalization:** Because follower counts are missing, comparing raw engagement across unequal authors is misleading. Dividing by each author's median checks whether patterns persist *within* accounts.
 2. **Non-Parametric Tests + Effect Sizes:** Skewed data violates t-test/ANOVA assumptions, and large `N = 23,453` makes tiny differences look statistically significant (`p < 0.05`). Effect sizes (`ε²`, `r`, `ρ`, `Cramér's V`) measure practical importance.
-3. **Exact Tie-Corrected `Z` in `wilcox_r()`:** Converting `wilcox.test()`'s `p`-value via `qnorm(p/2)` underflowed to `p = 0` for large `N`. Replacing it with the exact tie-corrected Mann-Whitney rank-sum `Z` formula fixed the effect size calculation (matching Spearman `ρ` to 4 decimal places).
+3. **Simple Standard R Tests:** Used built-in `kruskal.test()`, `wilcox.test()`, `pairwise.wilcox.test(..., p.adjust.method = "BH")`, `cor.test(..., method = "spearman")`, and `chisq.test()` with no complicated custom rank-sum math. Effect size uses simple `H / (N - 1)` (`ε²`) and Cramér's `V`.
 4. **Small-Group Guardrails:** `link` (`n = 99`), `2+` hashtags (`n = 25`), and small combos (`n < 100`) were clearly flagged so noisy small samples are never presented as winners.
 
 ---
@@ -84,13 +84,13 @@ Because **follower counts are missing** and author size varies widely (`2` to `5
 | Section | Purpose | Saved Outputs (`findings/tables/`) |
 | :--- | :--- | :--- |
 | **Section 1** | Loads `data/vk_posts_cleaned_english.csv`, sets ordered factors, computes per-author summary & `eng_ratio_author`, prints distributions. | `author_summary.csv` |
-| **Section 2** | Defines effect-size helper functions: `kw_effect_size()`, `wilcox_r()` (exact tie-corrected `Z`), `cramers_v()`, `pairwise_wilcox_tidy()` (BH). | — |
+| **Helper** | Simple `cramers_v()` function for Chi-square effect size (`sqrt(X2 / (N * min(r-1, c-1)))`). | — |
 | **Section 3** | RQ1: Content type summary, Kruskal-Wallis (raw & author), BH pairwise Wilcoxon. | `rq1_content_type_summary.csv`, `rq1_pairwise_raw.csv`, `rq1_pairwise_author.csv` |
 | **Section 4** | RQ2: `has_hashtag` summary & Wilcoxon (`r`), exact + bucketed counts (`0`, `1`, `2+`), Spearman correlation. | `rq2_has_hashtag_summary.csv`, `rq2_hashtag_count_summary.csv` |
 | **Section 5** | RQ3: Time of day, weekday, and hour (`0–23`) summaries, KW + BH pairwise Wilcoxon. | `rq3_time_of_day_summary.csv`, `rq3_tod_pairwise_*.csv`, `rq3_weekday_summary.csv`, `rq3_weekday_pairwise_*.csv`, `rq3_hourly_summary.csv` |
 | **Section 6** | RQ4: Content type × time of day combos, `n ≥ 100` reliable flag, KW across 16 reliable combos. | `rq4_combo_summary.csv` |
 | **Section 7** | RQ5: Chi-square + Cramér's `V`, Top 25% vs Bottom 75% categorical share profile & `text_length` Wilcoxon (non-circular predictors). | `rq5_top25_comparison.csv` |
-| **Section 8** | Consolidates all 18 hypothesis tests into one master summary table. | `tests_summary.csv` |
+| **Summary** | Saves all 17 non-circular hypothesis tests into one clean summary table. | `tests_summary.csv` |
 
 ---
 
@@ -108,5 +108,5 @@ Because **follower counts are missing** and author size varies widely (`2` to `5
 **Q4. Why wasn't `other × Afternoon` (median `5,344`) declared the RQ4 winner?**  
 **Answer:** It has only **`n = 40` posts** (`n < 100`). In small groups, a couple of viral outliers can skew the median. Applying the `n ≥ 100` rule keeps focus on reliable combinations like `video × Afternoon` (`n = 2,415`, median `2,466`, Top 25% `35.69%`).
 
-**Q5. How did you fix the Wilcoxon effect-size calculation for large `N`?**  
-**Answer:** `wilcox.test()` can underflow `p` to exact `0` at `N = 23,453`, which breaks `qnorm(p/2)`. Using the exact tie-corrected Mann-Whitney rank-sum `Z` formula directly from ranks gave accurate `Z = -9.36` and `r = 0.0611`, matching Spearman `ρ = -0.0611`.
+**Q5. How did you keep the R statistical code beginner-friendly?**  
+**Answer:** We used only built-in R functions (`kruskal.test`, `wilcox.test`, `pairwise.wilcox.test`, `cor.test`, `chisq.test`) plus two one-line effect-size formulas: `ε² = H / (N - 1)` and `Cramér's V = sqrt(χ² / (N * min(r-1, c-1)))`.

@@ -13,7 +13,7 @@
 | :---: | :--- | :--- | :--- | :--- |
 | **1** | Hanzala | Research & Business Analyst | Framed assumed org context, problem statement, 8 objectives, locked 5 RQs, statistical guardrails, and licence check | `R/01_research_notes.md`, `findings/721_hanzala_dhukka.md` |
 | **2** | Aniket | Data Collection & Quality | Verified both CSVs are identical (MD5 `6ca6b43805f219b21bac3f34df4cb9dc`), audited NAs/duplicates/types/ranges, parsed dates, translated `Time of Day`, grouped 42 raw `Content Type`s into 6 categories, built features | `R/02_cleaning.R`, `data/vk_posts_cleaned.csv`, `findings/cleaning_log.csv`, `findings/content_type_mapping.csv`, `findings/722_aniket_dubey.md` |
-| **3** | Saniya | Data Analyst | Built author-normalized ratio (`eng_ratio_author`), ran Kruskal-Wallis + ε²/η²_H, pairwise Wilcoxon (BH), two-sample Wilcoxon + exact rank-sum `r`, Spearman correlation, Chi-square + Cramér's V | `R/03_analysis.R`, 16 CSV tables in `findings/tables/`, `findings/723_saniya_farooqui.md` |
+| **3** | Saniya | Data Analyst | Built author-normalized ratio (`eng_ratio_author`), ran standard `kruskal.test()` + `ε²`, `pairwise.wilcox.test()` (BH), `wilcox.test()`, `cor.test()` (Spearman), `chisq.test()` + Cramér's V | `R/03_analysis.R`, result CSVs in `findings/tables/`, `findings/723_saniya_farooqui.md` |
 | **4** | Sainath | Data Visualisation | Built 6 publication-quality `ggplot2` PNGs (300 dpi, 16:9, log10 scale where needed, `n < 100` greyed out), visually inspected all 6 and fixed 4 layout details | `R/04_visualisations.R`, 6 PNGs in `visualisations/`, `findings/724_sainath_gadakh.md` |
 | **5** | Shreya | Insights Consultant | Synthesized raw vs author-normalized findings, 5 evidence-based recommendations, 8 limitations, future scope, and verified references | `findings/recommendations.md`, `findings/725_shreya_gade.md` |
 | **Master** | Coordinator | Integration & QA | Built `R/analysis.R` (runs `02_cleaning.R` → `05_english_export.R` → `03_analysis.R` → `04_visualisations.R`), `.gitignore`, `README.md`, `findings/work_report.md`, and verified 0 Cyrillic characters in `data/vk_posts_cleaned_english.csv` | `R/analysis.R`, `R/05_english_export.R`, `data/vk_posts_cleaned_english.csv`, `findings/hashtag_mapping_en.csv`, `.gitignore`, `README.md`, `findings/work_report.md` |
@@ -66,9 +66,9 @@ Because engagement is **heavily right-skewed** (median `2,037`, max `496,615`), 
 
 | Test | Used For | Simple Meaning | Effect Size Reported |
 | :--- | :--- | :--- | :--- |
-| **Kruskal-Wallis (`H`)** | Comparing **3+ groups** (Content Type, Time of Day, Weekday, Combos) | Non-parametric version of ANOVA — checks whether ranks differ across groups | **Epsilon-squared (`ε² = H/(N-1)`)** and `η²_H` (`<0.01` negligible, `0.01–0.06` small, `0.06–0.14` medium, `≥0.14` large) |
+| **Kruskal-Wallis (`H`)** | Comparing **3+ groups** (Content Type, Time of Day, Weekday, Combos) | Non-parametric version of ANOVA — checks whether ranks differ across groups | **Epsilon-squared (`ε² = H/(N-1)`)** (`<0.01` negligible, `0.01–0.06` small, `0.06–0.14` medium, `≥0.14` large) |
 | **Pairwise Wilcoxon (BH adjusted)** | Following up Kruskal-Wallis | Compares every pair of groups while Benjamini-Hochberg (BH) controls false positives | Adjusted p-values (`p_adj`) |
-| **Two-sample Wilcoxon rank-sum** | Comparing **2 groups** (Hashtag vs No Hashtag; Top 25% vs Bottom 75%) | Non-parametric version of t-test — checks if one group tends to rank higher | **Rank-biserial-like `r = |Z| / sqrt(N)`** (computed via exact tie-corrected rank-sum `Z` to avoid `p = 0` underflow!) |
+| **Two-sample Wilcoxon rank-sum** | Comparing **2 groups** (Hashtag vs No Hashtag; Text Length) | Non-parametric version of t-test — checks if one group tends to rank higher | Spearman `ρ` used for simple effect size magnitude on `hashtag_count` |
 | **Spearman correlation (`ρ`)** | Numeric rank link (`hashtag_count` vs engagement) | Measures whether more hashtags move up or down monotonically with engagement | `ρ` from `-1` to `+1` |
 | **Chi-square (`χ²`) of independence** | Categorical vs `top25` flag | Checks whether hitting Top 25% is related to Content Type, Hashtag, Time of Day, or Weekday | **Cramér's `V`** (`<0.10` negligible, `0.10–0.29` small for df=1/multicategory check) |
 
@@ -150,8 +150,8 @@ Full consulting details are in [findings/recommendations.md](recommendations.md)
    Follower count is missing, and author medians vary from `736` to `55,489.5`. Dividing each post's engagement by its own author's median (`eng_ratio_author`) checks whether a post beat *that author's* typical post.
 7. **How did results change after author-normalization?**  
    Hashtag (`p = 0.242`), time of day (`p = 0.1727`), and weekday (`p = 0.1238`) differences completely disappeared. Content type shrank from small (`ε² = 0.0259`) to negligible (`ε² = 0.0067`).
-8. **What bug did Saniya catch in the Wilcoxon effect size calculation?**  
-   Converting `wilcox.test()`'s `p`-value via `qnorm(p/2)` underflowed to `p = 0` for large `N`, capping `|Z|` artificially. Computing the exact tie-corrected Mann-Whitney rank-sum `Z` fixed it cleanly.
+8. **How did you keep the R scripts simple and beginner-friendly?**  
+   Every script uses only `tidyverse`, `scales`, and standard built-in R functions (`kruskal.test`, `wilcox.test`, `pairwise.wilcox.test`, `cor.test`, `chisq.test`, `theme_minimal`) with no complicated custom math wrappers.
 9. **Why did you check `MD5` hashes of the two CSVs?**  
    To prove mathematically that `vk_social_posts_dataset.csv` and `vk_filtered_posts_metadata.csv` are byte-for-byte identical before choosing one.
 10. **Why did you NOT declare `link` (`3,457` median) as the best content type?**  
@@ -180,4 +180,4 @@ Full consulting details are in [findings/recommendations.md](recommendations.md)
    ```r
    source("R/analysis.R")
    ```
-   This executes `R/02_cleaning.R` → `R/03_analysis.R` → `R/04_visualisations.R` in order and regenerates `data/vk_posts_cleaned.csv`, `findings/cleaning_log.csv`, `findings/content_type_mapping.csv`, all 16 CSVs in `findings/tables/`, and all 6 PNGs in `visualisations/`.
+   This executes `R/02_cleaning.R` → `R/05_english_export.R` → `R/03_analysis.R` → `R/04_visualisations.R` in order and regenerates `data/vk_posts_cleaned.csv`, `data/vk_posts_cleaned_english.csv`, `findings/cleaning_log.csv`, `findings/content_type_mapping.csv`, all result CSVs in `findings/tables/`, and all 6 PNGs in `visualisations/`.

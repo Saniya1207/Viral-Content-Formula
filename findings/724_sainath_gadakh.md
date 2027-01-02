@@ -50,7 +50,7 @@ Built **6 clean, presentation-ready PNG charts** in `visualisations/` using Stag
 
 | Section | Output Created |
 | :--- | :--- |
-| Section 1 | Loads `data/vk_posts_cleaned_english.csv` & summary tables, defines palette & `theme_vcf()` |
+| Section 1 | Loads `data/vk_posts_cleaned_english.csv`, computes author-normalized ratio, uses simple `theme_minimal()` |
 | Section 2 | `visualisations/01_rq1_content_type_engagement.png` |
 | Section 3 | `visualisations/02_rq2_hashtags_engagement.png` |
 | Section 4 | `visualisations/03_rq3_posting_time.png` |

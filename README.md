@@ -217,7 +217,7 @@ data/vk_posts_cleaned.csv
    ▼  [2/4] R/05_english_export.R    ("Нет" -> None, 114 hashtags -> English, 0 Cyrillic verified)
 data/vk_posts_cleaned_english.csv
    │
-   ├──▶ [3/4] R/03_analysis.R        (Author-normalization, non-parametric tests -> 16 CSV tables)
+   ├──▶ [3/4] R/03_analysis.R        (Author-normalization, standard R tests -> findings/tables/)
    │
    └──▶ [4/4] R/04_visualisations.R  (6 ggplot2 PNGs, 300 dpi, 16:9 -> visualisations/)
 ```
